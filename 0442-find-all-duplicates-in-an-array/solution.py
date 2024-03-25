@@ -8,5 +8,5 @@ class Solution(object):
         nums.sort()
         for i in range(1,len(nums)):
             if(nums[i-1]==nums[i]):
-                l.append(nums[i-1])
+                l.append(nums[i])
         return l
