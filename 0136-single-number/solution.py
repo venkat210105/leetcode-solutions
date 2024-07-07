@@ -1,7 +1,7 @@
+from collections import Counter
 class Solution:
     def singleNumber(self, nums: List[int]) -> int:
-        s=set(nums)
-        for i in s:
-            l=nums.count(i)
-            if(l==1):
-                return i
+        counts=Counter(nums)
+        for num,count in counts.items():
+            if count==1:
+                return num
