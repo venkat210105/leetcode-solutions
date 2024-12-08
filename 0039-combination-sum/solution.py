@@ -1,16 +1,15 @@
 class Solution:
     def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
         c=candidates
-        t=target
         res=[]
-        def fun(s,pres,cs):
-            if cs==t:
+        def fun(c,s,pres,target):
+            if sum(pres)==target:
                 res.append(pres)
                 return
-            if cs>t:
+            if sum(pres)>target:
                 return
             for i in range(s,len(c)):
                 cur=c[i]
-                fun(i,pres+[cur],cs+cur)
-        fun(0,[],0)
+                fun(c,i,pres+[cur],target)
+        fun(c,0,[],target)
         return res
