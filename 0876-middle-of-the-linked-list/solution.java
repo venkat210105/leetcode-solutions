@@ -17,7 +17,6 @@ class Solution {
             s=s.next;
             f=f.next.next;
         }
-        System.out.println(s.val);
         return s;
     }
 }
