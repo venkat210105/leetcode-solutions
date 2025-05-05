@@ -12,22 +12,16 @@
 import java.util.Arrays;
 class Solution {
     public ListNode removeElements(ListNode head, int val) {
-        if (head==null || (head.next==null && head.val!=val)) return head;
-        ListNode d=head;
-        ListNode n=d.next;
-        while (head!=null && head.val==val)
-        head=head.next;
-        while(d!=null && d.next!=null){
-            if (n.val==val){
-                d.next=d.next.next;
-                n=n.next;
+        ListNode dum = new ListNode(0);
+        dum.next=head;
+        ListNode cur=dum;
+        while(cur!=null && cur.next!=null){
+            if (cur.next.val==val){
+                cur.next=cur.next.next;
             }
-            else{
-                d=d.next;
-                n=d.next;
-            }
-            
+            else
+            cur=cur.next;
         }
-        return head;
+        return dum.next;
     }
 }
