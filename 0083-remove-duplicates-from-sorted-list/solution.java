@@ -10,21 +10,17 @@
  */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        ListNode temp1=head;
-        ListNode temp2=temp1;
-        if(head==null || head.next==null)
+        ListNode list=new ListNode(Integer.MIN_VALUE);
+        ListNode cur=list;
+        if (head==null)
         return head;
-        while(temp2.next!=null)
-        {
-            temp1=temp1.next;
-            if(temp2.val==temp1.val)
-            {
-                temp2.next=temp1.next;
+        while(head!=null){
+            if(head.val!=cur.val){
+                cur.next = new ListNode(head.val);
+                cur=cur.next;
             }
-            else
-            temp2=temp2.next;
+            head=head.next;
         }
-        
-        return head;
+        return list.next;
     }
 }
