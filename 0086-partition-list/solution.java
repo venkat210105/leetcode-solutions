@@ -1,34 +1,33 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
 class Solution {
     public ListNode partition(ListNode head, int x) {
-        ListNode dummy = new ListNode(0);
-        dummy.next = head;
-
-        ListNode prev = dummy; // points to last node < x
-        ListNode curr = head;
-
-        // Move prev to the first node ≥ x
-        while (prev.next != null && prev.next.val < x) {
-            prev = prev.next;
-        }
-
-        curr = prev;
-        while (curr != null && curr.next != null) {
-            if (curr.next.val < x) {
-                // Extract curr.next
-                ListNode move = curr.next;
-                curr.next = move.next;
-
-                // Insert move after prev
-                move.next = prev.next;
-                prev.next = move;
-
-                // Update prev
-                prev = move;
-            } else {
-                curr = curr.next;
+        ListNode s=new ListNode(0);
+        ListNode b=new ListNode(0);
+        ListNode st=s;
+        ListNode bt=b;
+        ListNode cur=head;
+        while(cur!=null)
+        {
+            if(cur.val<x){
+                s.next=new ListNode(cur.val);
+                s=s.next;
             }
+            else{
+                b.next=new ListNode(cur.val);
+                b=b.next;
+            }
+            cur=cur.next;
         }
-
-        return dummy.next;
+        s.next=bt.next;
+        return st.next;
     }
 }
