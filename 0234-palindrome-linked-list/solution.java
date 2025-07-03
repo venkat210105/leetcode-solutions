@@ -17,7 +17,6 @@ class Solution {
             fast=fast.next.next;
             slow=slow.next;
         }
-        ListNode temp=slow.next;
         ListNode cur=slow.next;
         ListNode next=null;
         ListNode prev=null;
