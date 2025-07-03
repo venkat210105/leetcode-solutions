@@ -18,15 +18,16 @@ class Solution {
         while(cur!=null)
         {
             if(cur.val<x){
-                s.next=new ListNode(cur.val);
+                s.next=cur;
                 s=s.next;
             }
             else{
-                b.next=new ListNode(cur.val);
+                b.next=cur;
                 b=b.next;
             }
             cur=cur.next;
         }
+        b.next=null;
         s.next=bt.next;
         return st.next;
     }
