@@ -11,47 +11,59 @@
  */
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-        ListNode da=headA;
-        ListNode db=headB;
-        int ca=0,cb=0;
-        while(da!=null)
+        ListNode ca=headA;
+        ListNode cb=headB;
+        int a=0;
+        int b=0;
+        while(ca!=null)
         {
-            ca++;
-            da=da.next;
+            ca=ca.next;
+            a+=1;
         }
-        while(db!=null)
+        while(cb!=null)
         {
-            cb++;
-            db=db.next;
+            cb=cb.next;
+            b+=1;
         }
-        da=headA;
-        db=headB;
-        if(ca>cb)
+        ca=headA;
+        cb=headB;
+        if(b>a)
         {
-            while(ca-cb>0 && da!=null)
-            {
-                da=da.next;
-                if(da==null) return null;
-                cb++;
+            int k=b-a;
+            while(k>0){
+                cb=cb.next;
+                k--;
+            }
+            while(ca!=null && cb!=null){
+                if(ca==cb)
+                {
+                    return ca;
+                }
+                ca=ca.next;
+                cb=cb.next;
+                
             }
         }
         else{
-            while(cb-ca>0 && db!=null)
-            {
-                db=db.next;
-                if (db==null) return null;
-                ca++;
+            int k=a-b;
+            while(k>0){
+                ca=ca.next;
+                k--;
+            }
+            while(ca!=null && cb!=null){
+                if(ca==cb)
+                {
+                    return ca;
+                }
+                ca=ca.next;
+                cb=cb.next;
+                
             }
         }
-        int f=0;
-        if (da==db) f=1;
-        while(da!=db)
-        {
-            da=da.next;
-            db=db.next;
-            if (da==db) f=1;
-        }
-        if (f==1) return da;
-        else return null;
+        
+        
+        
+        return null;
+
     }
 }
