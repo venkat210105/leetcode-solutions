@@ -16,9 +16,10 @@
 class Solution {
     public int maxDepth(TreeNode root) {
         Queue <TreeNode> q = new LinkedList<>();
-        q.add(root);
         if(root==null)
         return 0;
+        q.add(root);
+        
         int nolevels=0;
         while(!q.isEmpty())
         {
