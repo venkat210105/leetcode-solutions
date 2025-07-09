@@ -1,17 +1,13 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int i=1;
-        int n=nums.length;
-        int cur=nums[0];
         int mc=nums[0];
-        while(i<n)
+        int c=nums[0];
+        for(int i=1;i<nums.length;i++)
         {
-            cur=Math.max(cur+nums[i],nums[i]);
-            mc=Math.max(cur,mc);
-            
-            i++;
+            c = Math.max(nums[i], c + nums[i]);
+            mc=Math.max(mc,c);
         }
-        mc=Math.max(mc,cur);
+        
         return mc;
     }
 }
