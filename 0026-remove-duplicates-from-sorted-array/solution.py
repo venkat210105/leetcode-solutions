@@ -1,13 +1,17 @@
+from typing import List
+
 class Solution:
     def removeDuplicates(self, nums: List[int]) -> int:
-        w=1
-        for i in range(len(nums)-1):
-            if nums[i]!=nums[i+1]:
-                nums[w]=nums[i+1]
-                w+=1
-        print(nums)
-        l=len(nums)
-        while(l>w):
-            nums.pop()
-            l-=1
+        if not nums:
+            return 0
         
+        w = 1
+        for i in range(1, len(nums)):
+            if nums[i] != nums[i - 1]:
+                nums[w] = nums[i]
+                w += 1
+        
+        # Instead of popping one by one, slice off the tail:
+        del nums[w:]
+        
+        return w
