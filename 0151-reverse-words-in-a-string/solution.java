@@ -1,19 +1,13 @@
 class Solution {
     public String reverseWords(String s) {
-        String[] resplit=s.split("\\s+");
-        int i=0;
-        int j=resplit.length-1;
-
-        while(i<j)
+        //ArrayList<String> = new ArrayList<>();
+        String[] parts = s.split(" ");
+        StringBuilder sb = new StringBuilder();
+        for(int i=parts.length-1;i>-1;i--)
         {
-            String t=resplit[i];
-            resplit[i]=resplit[j];
-            resplit[j]=t;
-            i++;
-            j--;
+            if(!parts[i].isEmpty())
+            sb.append(parts[i]+" ");
         }
-        s=String.join(" ",resplit);
-        s=s.strip();
-        return s;
+        return sb.toString().trim();
     }
 }
