@@ -5,7 +5,7 @@ class Solution {
         StringBuilder sb = new StringBuilder();
         for(int i=parts.length-1;i>-1;i--)
         {
-            if(!parts[i].isEmpty())
+            if(!parts[i].equals(""))
             sb.append(parts[i]+" ");
         }
         return sb.toString().trim();
