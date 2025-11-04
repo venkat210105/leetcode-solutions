@@ -15,16 +15,14 @@
  */
 class Solution {
     public int countNodes(TreeNode root) {
-        int c=0;
-        return fun(root,c);
+        return fun(root);
     }
-    int fun(TreeNode node,int c)
+    int fun(TreeNode node)
     {
         if(node==null)
         {
             return 0;
         }
-        c++;
-        return 1+fun(node.left,c)+fun(node.right,c);
+        return 1+fun(node.left)+fun(node.right);
     }
 }
