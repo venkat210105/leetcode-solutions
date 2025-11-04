@@ -17,7 +17,7 @@ class Solution {
     public int getMinimumDifference(TreeNode root) {
         ArrayList<Integer> a = new ArrayList<>();
         fun(root,a);
-        Collections.sort(a);
+        //Collections.sort(a);
         int m=Integer.MAX_VALUE;
         for(int i=1;i<a.size();i++)
         {
@@ -29,8 +29,9 @@ class Solution {
     {
         if(node==null)
         return a;
-        a.add(node.val);
+        
         fun(node.left,a);
+        a.add(node.val);
         fun(node.right,a);
         
         return a;
