@@ -14,25 +14,23 @@
  * }
  */
 class Solution {
-    int height (TreeNode root)
-    {
-        if(root==null)return 0;
-        int l=height(root.left);
-        if(l==-1) return -1;
-        int r=height(root.right);
-        if(r==-1)return -1;
-        int c=Math.abs((l) - (r));
-        if(c>1)
-        return -1;
-        return Math.max(l, r) + 1;
-        
-    }
-    
     public boolean isBalanced(TreeNode root) {
-        
-        int c= height(root);
-        if(c==-1)
-        return false;
-        return true;
+        return height(root) != -1;
+    }
+
+    private int height(TreeNode node) {
+        if (node == null) return 0;
+
+        int left = height(node.left);
+        int right = height(node.right);
+
+        // If left or right subtree is already unbalanced
+        if (left == -1 || right == -1) return -1;
+
+        // If current node is unbalanced
+        if (Math.abs(left - right) > 1) return -1;
+
+        // Otherwise, return the height of this subtree
+        return Math.max(left, right) + 1;
     }
 }
