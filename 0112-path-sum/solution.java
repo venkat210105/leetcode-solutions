@@ -14,11 +14,16 @@
  * }
  */
 class Solution {
-    public boolean hasPathSum(TreeNode root, int t) {
+    public boolean hasPathSum(TreeNode root, int targetSum) {
+        return fun(root,targetSum);
+    }
+    boolean fun(TreeNode node,int t)
+    {
+        if(node==null)
+        return false;
+        if(node.left==null && node.right==null && t==node.val)
+        return true;
         
-        if(root==null) return false;
-        if(root.left==null&&root.right==null && t==root.val) return true;
-        return hasPathSum(root.left,t-root.val)||hasPathSum(root.right,t-root.val);
-
+        return fun(node.left,t-node.val)||fun(node.right,t-node.val);
     }
 }
