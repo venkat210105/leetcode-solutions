@@ -14,23 +14,20 @@
  * }
  */
 class Solution {
+    Integer prev=null;
+    int k=Integer.MAX_VALUE;
     public int minDiffInBST(TreeNode root) {
-        ArrayList<Integer> a = new ArrayList<>();
-        a=fun(root,a);
-        int k=Integer.MAX_VALUE;
-        for(int i=1;i<a.size();i++)
-        {
-            k=Math.min(a.get(i)-a.get(i-1),k);
-        }
-        return k;
+        return fun(root);
     }
-    ArrayList<Integer> fun(TreeNode node,ArrayList<Integer> a)
+    int fun(TreeNode node)
     {
         if(node==null)
-        return a;
-        fun(node.left,a);
-        a.add(node.val);
-        fun(node.right,a);
-        return a;
+        return k;
+        fun(node.left);
+        if (prev != null)                   // compare current - previous
+        k = Math.min(k, node.val - prev);
+        prev = node.val;
+        fun(node.right);
+        return k;
     }
 }
