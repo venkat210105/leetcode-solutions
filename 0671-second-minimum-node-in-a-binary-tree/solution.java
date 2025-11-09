@@ -14,7 +14,7 @@
  * }
  */
 class Solution {
-    int i=-1;
+    
     public int findSecondMinimumValue(TreeNode root) {
         int k=fun(root,root.val);
         if(k==root.val)
