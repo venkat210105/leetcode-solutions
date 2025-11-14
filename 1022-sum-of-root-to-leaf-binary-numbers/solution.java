@@ -31,7 +31,7 @@ class Solution {
         int f=0;
         if(node==null)
         return;
-        s=s.append(node.val);
+        s.append(node.val);
         if(node.left ==null && node.right==null)
         {
             a.add(new StringBuilder(s));
