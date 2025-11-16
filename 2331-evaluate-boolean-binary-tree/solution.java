@@ -15,19 +15,11 @@
  */
 class Solution {
     public boolean evaluateTree(TreeNode root) {
-        
-        // If leaf node: value is 0 or 1
-        if (root.left == null && root.right == null)
-            return root.val == 1;
-
-        // Evaluate left and right subtrees
-        boolean left = evaluateTree(root.left);
-        boolean right = evaluateTree(root.right);
-
-        // Internal nodes:
-        // 2 → OR
-        // 3 → AND
-        if (root.val == 2) return left || right;
-        return left && right;     // root.val == 3
+        if(root.left==null && root.right==null)
+        return root.val==1;
+        boolean left=evaluateTree(root.left);
+        boolean right=evaluateTree(root.right);
+        if(root.val==2) return left||right;
+        return left&&right;
     }
 }
