@@ -14,18 +14,21 @@
  * }
  */
 class Solution {
+    int k;
     public int kthSmallest(TreeNode root, int k) {
-        ArrayList<Integer> a = new ArrayList<>();
-        a=fun(root,a);
-        return a.get(k-1);
+        this.k=k;
+        return fun(root);
     }
-    ArrayList<Integer> fun(TreeNode node,ArrayList<Integer> a)
+    int fun(TreeNode node)
     {
         if(node==null)
-        return a;
-        fun(node.left,a);
-        a.add(node.val);
-        fun(node.right,a);
-        return a;
+        return -1;
+        int v=fun(node.left);
+        if(v!=-1)
+        return v;
+        k--;
+        if(k==0)
+        return node.val;
+        return fun(node.right);
     }
 }
