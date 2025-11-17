@@ -9,21 +9,16 @@
  */
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        return fun(root,p,q);
-    }
-    TreeNode fun(TreeNode node,TreeNode p,TreeNode q)
-    {
-        if(node==null)
+        if(root == null)
         return null;
-        if(node==p || node==q)
-        return node;
-        TreeNode l=fun(node.left,p,q);
-        TreeNode r=fun(node.right,p,q);
+        if(root==p || root==q)
+        return root;
+        TreeNode l=lowestCommonAncestor(root.left,p,q);
+        TreeNode r=lowestCommonAncestor(root.right,p,q);
         if(l!=null && r!=null)
-        return node;
+        return root;
         if(l!=null)
         return l;
         return r;
-        
     }
 }
