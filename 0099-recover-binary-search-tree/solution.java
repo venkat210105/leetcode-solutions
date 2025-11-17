@@ -31,9 +31,11 @@ class Solution {
         return;
         rec(root.left);
         if(k!=null && k.val>root.val)
-        if(node1==null)
-        node1=k;
-        if(node1!=null && node1.val>root.val)
+        {
+            if(node1==null)
+            node1=k;
+        }
+        if(k!=null && k.val>root.val)
         node2=root;
         k=root;
         rec(root.right);
