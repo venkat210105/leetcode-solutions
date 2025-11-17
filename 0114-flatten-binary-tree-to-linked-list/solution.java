@@ -23,5 +23,6 @@ class Solution {
         root.left=null;
         root.right=nr;
         nr=root;
+
     }
 }
