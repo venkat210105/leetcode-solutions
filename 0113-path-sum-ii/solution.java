@@ -14,31 +14,28 @@
  * }
  */
 class Solution {
+    List<List<Integer>> l = new ArrayList<>();
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
-        List<List<Integer>> a = new ArrayList<>();
-        List<Integer> l = new ArrayList<>();  
-        return fun(root,targetSum,l,a);
+        List<Integer> c = new ArrayList<>();
+        fun(root,targetSum,c);
+        return l;
     }
-    List<List<Integer>> fun(TreeNode node,int t,List<Integer> l,List<List<Integer>> a)
+    void fun(TreeNode node,int t,List<Integer> c)
     {
         
         if(node==null)
-        return a;
-        
-        l.add(node.val);
-        if(node.left==null && node.right==null)
+        return;
+        c.add(node.val);
+        int sum = c.stream().mapToInt(Integer::intValue).sum();
+        if(node.left==null && node.right==null && sum==t)
         {
-            if(l.stream().mapToInt(Integer::intValue).sum()==t)
-            {
-                a.add(new ArrayList<>(l));
-            }
+            if(sum==t)
+            l.add(new ArrayList<>(c));
+
         }
-
-        fun(node.left, t, l, a);
-        fun(node.right, t, l, a);
-        l.remove(l.size() - 1);
-        return a;
+        fun(node.left,t,c);
+        fun(node.right,t,c);
+        c.remove(c.size() - 1);
         
-
     }
 }
