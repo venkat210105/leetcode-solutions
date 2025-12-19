@@ -14,18 +14,16 @@ class Solution {
         ListNode l2= head;
         if(head.next==null)
         return null;
+        ListNode l3=head;
         while(l1!=null && l1.next!=null)
         {
+            l3=l2;
             l1=l1.next.next;
             l2=l2.next;
         }
-        ListNode l3=head;
-        while(l3!=null && l3.next!=l2)
-        {
-            l3=l3.next;
-        }
-        if(l3!=null)
+        if(l3.next!=null)
         l3.next=l3.next.next;
+        
         return head;
 
     }
