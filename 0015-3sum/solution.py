@@ -1,23 +1,23 @@
 class Solution:
     def threeSum(self, nums: List[int]) -> List[List[int]]:
+        i=0
         nums.sort()
-        k=[]
-        for i in range(len(nums)-2):
-            if i>0 and nums[i]==nums[i-1]:
-                    continue
-            l=i+1
-            r=len(nums)-1
-            while(l<r):
-                if nums[l]+nums[r]+nums[i]==0:
-                    k.append([nums[i],nums[l],nums[r]])
-                    l+=1
-                    r-=1
-                    while(l<r and nums[l]==nums[l-1]):
-                        l+=1
-                    while r>l and nums[r]==nums[r+1]:
-                        r-=1
-                elif nums[l]+nums[r]+nums[i]>0:
-                    r-=1
+        s=set()
+        
+        while i<len(nums):
+            j=i+1
+            k=len(nums)-1
+            while(j<k):
+                ss=nums[i]+nums[j]+nums[k]
+                if ss==0:
+                    t=(nums[i],nums[j],nums[k])
+                    j+=1
+                    k-=1
+                    s.add(tuple(sorted(t)))
+                elif ss<0:
+                    j+=1
                 else:
-                    l+=1
-        return k
+                    k-=1
+                
+            i+=1
+        return list(s)
