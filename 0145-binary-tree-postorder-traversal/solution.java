@@ -15,15 +15,31 @@
  */
 class Solution {
     public List<Integer> postorderTraversal(TreeNode root) {
-        List<Integer> res = new ArrayList<>();
-        post(root,res);
-        return res;
-    }
-    private void post(TreeNode root,List<Integer> res)
-    {
-        if(root==null)return ;
-        post(root.left,res);
-        post(root.right,res);
-        res.add(root.val);
+        
+        List<Integer> result = new ArrayList<>(); 
+        Stack<TreeNode> stack = new Stack<>(); 
+        
+        
+        Stack<TreeNode> s1 = new Stack<>();
+        Stack<TreeNode> s2 = new Stack<>();
+
+        s1.push(root);
+
+        while (!s1.isEmpty()) {
+            if (root == null) return result;
+            TreeNode node = s1.pop();
+            s2.push(node);
+
+            // fill here
+            if(node.left!=null)
+            s1.push(node.left);
+            if(node.right!=null)
+            s1.push(node.right);
+        }
+
+        while (!s2.isEmpty()) {
+            result.add(s2.pop().val);
+        }
+            return result;
     }
 }
