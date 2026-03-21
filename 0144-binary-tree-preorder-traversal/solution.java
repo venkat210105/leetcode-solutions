@@ -14,17 +14,17 @@
  * }
  */
 class Solution {
+    List<Integer> output = new ArrayList<>();
     public List<Integer> preorderTraversal(TreeNode root) {
-        List<Integer> result = new ArrayList<>();
-        pre(root,result);
-        return result;
+        t(root);
+        return output;
     }
-    private void pre(TreeNode root,List<Integer> result)
+    void t(TreeNode node)
     {
-        if(root == null)
+        if(node == null)
         return;
-        result.add(root.val);
-        pre(root.left,result);
-        pre(root.right,result);
+        output.add(node.val);
+        t(node.left);
+        t(node.right);
     }
 }
