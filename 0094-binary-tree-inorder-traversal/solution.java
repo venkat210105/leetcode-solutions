@@ -16,16 +16,21 @@
 class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
         List<Integer> result = new ArrayList<>();
-        t(root,result);
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode node =root;
+        while (node != null || !stack.isEmpty()) {
+            
+            // go left
+            while(node!=null)
+            {stack.push(node);
+            node=node.left;}
+            // pop
+            node=stack.pop();
+            // process
+            result.add(node.val);
+            // go right
+            node=node.right;
+        }
         return result;
-    }
-    private void t(TreeNode node,List<Integer> result)
-
-    {
-        if(node==null)
-        return;
-        t(node.left,result);
-        result.add(node.val);
-        t(node.right,result);
     }
 }
