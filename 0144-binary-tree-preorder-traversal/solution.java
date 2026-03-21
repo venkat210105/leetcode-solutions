@@ -1,15 +1,18 @@
 class Solution {
     public List<Integer> preorderTraversal(TreeNode root) {
-        List<Integer> output = new ArrayList<>();
-        dfs(root, output);
-        return output;
-    }
+        Stack<TreeNode> stack = new Stack<>();
+        List<Integer> result = new ArrayList<>();
 
-    private void dfs(TreeNode node, List<Integer> output) {
-        if (node == null) return;
+        stack.push(root);
 
-        output.add(node.val);
-        dfs(node.left, output);
-        dfs(node.right, output);
+        while (!stack.isEmpty()) {
+            TreeNode node = stack.pop();
+            if(node==null)
+            continue;
+            result.add(node.val);
+            stack.push(node.right);
+            stack.push(node.left);
+        }
+        return result;
     }
 }
