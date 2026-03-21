@@ -17,6 +17,7 @@ class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
         Queue<TreeNode> q = new LinkedList<>();
+        if(root==null) return result;
         q.offer(root);
         t(root,result,q);
         return result;
