@@ -17,14 +17,22 @@ class Solution {
     public List<Integer> preorderTraversal(TreeNode root) {
         Stack<TreeNode> stack = new Stack<>();
         List<Integer> result = new ArrayList<>();
-        if (root != null) stack.push(root);
-
-        while (!stack.isEmpty()) {
-            TreeNode node = stack.pop();
-            result.add(node.val);
-            if (node.right != null) stack.push(node.right);
-            if (node.left != null) stack.push(node.left);
-        
+        stack.push(root);
+        if(root==null)
+        return result;
+        while(!stack.isEmpty())
+        {
+            int size=stack.size();
+            for(int i=0;i<size;i++)
+            {
+                TreeNode node=stack.pop();
+                if(node.right!=null)
+                stack.push(node.right);
+                if(node.left!=null)
+                stack.push(node.left);
+                result.add(node.val);
+            }
+            
         }
         return result;
     }
