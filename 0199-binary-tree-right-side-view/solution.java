@@ -14,26 +14,26 @@
  * }
  */
 class Solution {
+    List<Integer> res = new ArrayList<>();
+    
     public List<Integer> rightSideView(TreeNode root) {
         Queue<TreeNode> q = new LinkedList<>();
-        List<Integer> res = new ArrayList<>();
-        if(root==null)
+        
+        traverse(root,0);
         return res;
-        q.offer(root);
-        while(!q.isEmpty())
+    }
+    void traverse(TreeNode node,int level)
+    {
+        if(node == null)
+        return;
+        if(level==res.size())
+            res.add(node.val);
+        if(node.right!=null)
         {
-            int size=q.size();
             
-            for(int i=0;i<size;i++)
-            {
-                TreeNode node = q.poll();
-                if(i==size-1)
-                res.add(node.val);
-                if(node.left!=null) q.offer(node.left);
-                if(node.right!=null) q.offer(node.right);
-            }
-            
+            traverse(node.right,level+1);
+
         }
-        return res;
+        if(node.left!=null) traverse(node.left,level+1);
     }
 }
