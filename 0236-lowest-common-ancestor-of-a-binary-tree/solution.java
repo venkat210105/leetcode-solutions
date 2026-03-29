@@ -19,8 +19,8 @@ class Solution {
         return node;
         
         TreeNode left=fun(node.left,p,q);
-        
         TreeNode right=fun(node.right,p,q);
+        
         if(left!=null && right!=null)
         return node;
         return (left != null) ? left : right;
