@@ -23,10 +23,7 @@ class Solution {
         TreeNode right=fun(node.right,p,q);
         if(left!=null && right!=null)
         return node;
-        if(right!=null)
-        return fun(right,p,q);
-        return fun(left,p,q);
-        
+        return (left != null) ? left : right;
         
     }
 
