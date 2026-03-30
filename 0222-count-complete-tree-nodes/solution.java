@@ -15,14 +15,28 @@
  */
 class Solution {
     public int countNodes(TreeNode root) {
-        return fun(root);
+        int r=cr(root,0);
+        int l=cl(root,0);
+        if(l==r)
+        return (1 << l) - 1;
+        return 1 + countNodes(root.left) + countNodes(root.right);
+
     }
-    int fun(TreeNode node)
+    int cr(TreeNode node,int c)
     {
         if(node==null)
-        {
-            return 0;
-        }
-        return 1+fun(node.left)+fun(node.right);
+        return c;
+        
+        
+        return cr(node.right,c+1);
+
+    }
+    int cl(TreeNode node,int c)
+    {
+        if(node==null)
+        return c;
+        
+        return cl(node.left,c+1);
+
     }
 }
