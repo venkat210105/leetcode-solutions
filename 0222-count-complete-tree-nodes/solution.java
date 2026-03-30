@@ -17,6 +17,8 @@ class Solution {
     public int countNodes(TreeNode root) {
         int r=cr(root,0);
         int l=cl(root,0);
+        if(root==null)
+        return 0;
         if(l==r)
         return (1 << l) - 1;
         return 1 + countNodes(root.left) + countNodes(root.right);
