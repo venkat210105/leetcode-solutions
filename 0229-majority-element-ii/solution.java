@@ -21,7 +21,7 @@ class Solution {
             } else if (c2 == 0) {
                 can2 = nums[i];
                 c2++;
-            } else if (nums[i] != can1 && nums[i] != can2) {
+            } else {
                 c1--;
                 c2--;
             }
