@@ -1,27 +1,17 @@
 class Solution {
     public int[] rearrangeArray(int[] nums) {
-        ArrayList <Integer> p = new ArrayList<>();
-        ArrayList <Integer> n = new ArrayList<>();
-        for(int i=0;i<nums.length;i++)
-        {
-            if(nums[i]>0)
-            p.add(nums[i]);
-            else
-            n.add(nums[i]);
-        }
-        int pi=0;
-        int ni=0;
-        for(int i=0;i<nums.length;i++)
-        {
-            if((i&1)==0)
-            {
-                nums[i]=p.get(pi);
-                pi++;
+        int[] res = new int[nums.length];
+        int pi = 0, ni = 1;
+
+        for (int x : nums) {
+            if (x > 0) {
+                res[pi] = x;
+                pi += 2;
+            } else {
+                res[ni] = x;
+                ni += 2;
             }
-            else
-            {nums[i]=n.get(ni);
-            ni++;}
         }
-        return nums;
+        return res;
     }
 }
