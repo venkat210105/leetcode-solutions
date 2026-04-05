@@ -14,23 +14,22 @@
  * }
  */
 class Solution {
-    int sum = Integer.MIN_VALUE;
+    int max=Integer.MIN_VALUE;
     public int maxPathSum(TreeNode root) {
-        if(root.left==null && root.right==null)
-        return root.val;
-        height(root);
-        return sum;
+        fun(root);
+        return max;
     }
-    int height(TreeNode node)
+
+    int fun(TreeNode node)
     {
         if(node==null)
         return 0;
         
-        int l=height(node.left);
-        int r=height(node.right);
-        l = Math.max(0, l);
-        r = Math.max(0, r);
-        sum = Math.max(sum, l + r + node.val);
+        int l = Math.max(0, fun(node.left));
+        int r = Math.max(0, fun(node.right));
+        int sum=l+node.val+r;
+        max=Math.max(max,sum);
         return node.val+Math.max(l,r);
     }
+
 }
