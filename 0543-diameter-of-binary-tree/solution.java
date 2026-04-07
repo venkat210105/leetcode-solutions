@@ -14,18 +14,22 @@
  * }
  */
 class Solution {
-    int dia=0;
+    int max=0;
     public int diameterOfBinaryTree(TreeNode root) {
-        fun(root);
-        return dia;
+        traverse(root);
+        return max;
     }
-    int fun(TreeNode node)
+    int traverse(TreeNode node)
     {
         if(node==null)
         return 0;
-        int l=fun(node.left);
-        int r=fun(node.right);
-        dia=Math.max(dia,l+r);
+        int l=0;
+        int r=0;
+        if(node.left!=null)
+        l=traverse(node.left);
+        if(node.right!=null)
+        r=traverse(node.right);
+        max=Math.max(max,l+r);
         return 1+Math.max(l,r);
     }
 }
