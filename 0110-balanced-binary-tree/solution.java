@@ -15,22 +15,28 @@
  */
 class Solution {
     public boolean isBalanced(TreeNode root) {
-        if(fun(root)==-1)
+        int k=traverse(root);
+        if(k==-1)
         return false;
         return true;
     }
-    
-    int fun(TreeNode node)
+
+    int traverse(TreeNode node)
     {
         if(node==null)
         return 0;
-        int l=fun(node.left);
+        int l=0;
+        int r=0;
+        if(node.left!=null)
+        l=traverse(node.left);
         if(l==-1)
         return -1;
-        int r=fun(node.right);
+        if(node.right!=null)
+        r=traverse(node.right);
         if(r==-1)
         return -1;
-        if(Math.abs(l - r) > 1) return -1;
+        if(Math.abs(l-r)>1)
+        return -1;
         return 1+Math.max(l,r);
     }
 }
