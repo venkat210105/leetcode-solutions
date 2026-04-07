@@ -15,15 +15,19 @@
  */
 class Solution {
     public int maxDepth(TreeNode root) {
-        return height(root);
+        return traverse(root);
     }
-    int height(TreeNode node)
+    int traverse(TreeNode node)
     {
         if(node==null)
         return 0;
-        int l=height(node.left);
-        int r=height(node.right);
+        int l=0;
+        int r=0;
+        if(node.left!=null)
+        l=traverse(node.left);
+        if(node.right!=null)
+        r=traverse(node.right);
         return 1+Math.max(l,r);
-
+        
     }
 }
