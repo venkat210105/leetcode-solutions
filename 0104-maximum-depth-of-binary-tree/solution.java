@@ -19,15 +19,14 @@ class Solution {
     }
     int traverse(TreeNode node)
     {
-        if(node==null)
-        return 0;
         int l=0;
         int r=0;
+        if(node==null)
+        return 0;
         if(node.left!=null)
         l=traverse(node.left);
         if(node.right!=null)
         r=traverse(node.right);
         return 1+Math.max(l,r);
-        
     }
 }
