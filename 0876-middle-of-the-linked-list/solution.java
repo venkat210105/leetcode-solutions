@@ -10,13 +10,15 @@
  */
 class Solution {
     public ListNode middleNode(ListNode head) {
-        ListNode l1 = head;
-        ListNode l2 = head;
-        while(l1!=null && l1.next!=null)
+        ListNode fast=head;
+        ListNode slow=head;
+        while(fast!=null && fast.next!=null)
         {
-            l1=l1.next.next;
-            l2=l2.next;
+            if(fast.next!=null)
+            fast=fast.next.next;
+            //if(slow.next!=null)
+            slow=slow.next;
         }
-        return l2;
+        return slow;
     }
 }
