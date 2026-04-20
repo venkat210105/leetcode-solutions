@@ -28,10 +28,10 @@ class Solution {
     }
 
     void dfs(int node, int[] visited, List<List<Integer>> graph) {
-
+        visited[node] = 1;
         for (int nei : graph.get(node)) {
             if (visited[nei] == 0) {
-                visited[nei] = 1;
+                
                 dfs(nei, visited, graph);
             }
         }
