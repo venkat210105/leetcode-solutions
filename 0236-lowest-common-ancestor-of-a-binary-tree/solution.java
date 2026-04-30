@@ -9,25 +9,23 @@
  */
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        return t(root,p,q);
+        return fun(root,p,q);
     }
-
-    TreeNode t(TreeNode node,TreeNode p,TreeNode q)
+    TreeNode fun(TreeNode node,TreeNode p,TreeNode q)
     {
         if(node==null)
-        return node;
+        {
+            return null;
+        }
+        TreeNode left=fun(node.left,p,q);
+        TreeNode right=fun(node.right,p,q);
         
         if(node==p || node==q)
         return node;
-        
-        TreeNode l=t(node.left,p,q);
-        TreeNode r=t(node.right,p,q);
-        if(l!=null && r!=null)
+        if(left!=null && right!=null)
         return node;
-
-        if(l!=null)
-        return l;
-        return r;
-        
+        if(left!=null)
+        return left;
+        return right;
     }
 }
