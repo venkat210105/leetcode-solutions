@@ -11,7 +11,7 @@ class Solution:
             if(height[l]<=height[r]):
                 s+=lmax-height[l]
                 l+=1
-            elif(height[r]<height[l]):
+            else:
                 s+=rmax-height[r]
                 r-=1
         return s
