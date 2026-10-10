@@ -1,7 +1,6 @@
 class Solution {
     int in = Integer.MAX_VALUE;
     public int coinChange(int[] coins, int amount) {
-        int min=Integer.MAX_VALUE;
         int n=coins.length;
         int[][] dp = new int[n][amount+1];
         for(int i=0;i<n;i++)
@@ -15,6 +14,8 @@ class Solution {
         return -1;
     }
     int check(int n,int a,int[] c,int[][] dp){
+        if (a == 0)
+    return 0;
         if(n==0)
     {
         if(a-c[n]==0)
@@ -23,8 +24,7 @@ class Solution {
         return a/c[0];
         return in;
     }
-    if (a == 0)
-    return 0;
+    
     if(dp[n][a]!=-1)
     return dp[n][a];
     int notpick=check(n-1,a,c,dp);
@@ -34,6 +34,7 @@ class Solution {
         if (res != in) {
             pick = 1 + res;
         }
+
     }
     dp[n][a]=Math.min(pick,notpick);
     return dp[n][a];
