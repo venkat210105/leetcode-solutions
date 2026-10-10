@@ -34,8 +34,6 @@ class Solution {
         if (res != in) {
             pick = 1 + res;
         }
-        dp[n][a]=Math.min(pick,notpick);
-        return dp[n][a];
     }
     dp[n][a]=Math.min(pick,notpick);
     return dp[n][a];
