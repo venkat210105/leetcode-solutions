@@ -1,29 +1,38 @@
 class Solution {
+    int[][] dp;
+
     public boolean canPartition(int[] nums) {
-        int sum = 0;
-        for (int x : nums) {
-            sum += x;
-        }
-        if ((sum & 1) == 0)
-        sum=sum/2;
-        else    
-        return false;           
-        int n=nums.length;
-        Boolean[][] dp = new Boolean[n][sum+1];
-        return check(n-1,sum,nums,dp);
+        int s = 0;
+        for (int i = 0; i < nums.length; i++)
+            s += nums[i];
+
+        if ((s & 1) == 1)
+            return false;
+
+        dp = new int[nums.length][s / 2 + 1];
+        for (int i = 0; i < nums.length; i++)
+            Arrays.fill(dp[i], -1);
+
+        return check(0, 0, s / 2, nums);
     }
 
-    boolean check(int i,int t,int[] nums,Boolean[][] dp)
-    {
-        if(t==0)
-        return true;
-        if(i==0) return nums[i]==t;
-        if(dp[i][t]!=null)
-        return dp[i][t];
-        boolean notpick=check(i-1,t,nums,dp);
-        boolean pick=false;
-        if(nums[i]<=t) pick=check(i-1,t-nums[i],nums,dp);
-        dp[i][t]=pick||notpick;
-        return dp[i][t];
+    boolean check(int i, int cs, int s, int[] a) {
+        if (cs > s)
+            return false;
+
+        if (cs == s)
+            return true;
+
+        if (i == a.length)
+            return false;
+
+        if (dp[i][cs] != -1)
+            return dp[i][cs] == 1;
+
+        boolean pick = check(i + 1, cs + a[i], s, a);
+        boolean notpick = check(i + 1, cs, s, a);
+
+        dp[i][cs] = (pick || notpick) ? 1 : 0;
+        return dp[i][cs] == 1;
     }
 }
