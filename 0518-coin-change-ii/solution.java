@@ -1,37 +1,29 @@
 class Solution {
+    int[][] dp; 
     public int change(int amount, int[] coins) {
-        int[][] dp = new int[coins.length][1+amount];
+        dp= new int[coins.length][amount+1];
         for(int i=0;i<coins.length;i++)
-        for(int j=0;j<1+amount;j++)
+        for(int j=0;j<=amount;j++)
         dp[i][j]=-1;
-        return check(amount,coins,0,0,dp);
+        return check(0,0,amount,coins);
     }
-    int check(int a,int[] c,int i,int cur,int[][] dp)
+    int check(int i,int cs,int s,int[] a)
     {
-        if(cur>a)
-        return 0;
-        if(dp[i][cur]!=-1)
-        return dp[i][cur];
-        if(i==c.length-1)
+        if(cs<s && dp[i][cs]!=-1)
+        return dp[i][cs];
+        if(cs==s)
+        return 1;
+        if(i==a.length-1)
         {
-            if(cur==a)
+            if((s-cs)%a[i]==0)
             return 1;
-            if(cur+c[i]<=a)
-            {
-                if((a-cur)%c[i]==0)
-                return 1;
-                return 0;
-            }
             return 0;
-            
         }
-        int notpick=check(a,c,i+1,cur,dp);
-        int pick=0;
-        if(cur+c[i]<=a)
-        {
-            pick=check(a,c,i,cur+c[i],dp);
-        }
-        dp[i][cur]=notpick+pick;
-        return dp[i][cur];
+        if(cs>s)
+        return 0;
+        int pick=check(i,cs+a[i],s,a);
+        int notpick=check(i+1,cs,s,a);
+        dp[i][cs]=pick+notpick;
+        return dp[i][cs];
     }
 }
