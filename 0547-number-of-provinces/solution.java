@@ -1,39 +1,28 @@
 class Solution {
     public int findCircleNum(int[][] isConnected) {
-        List<List<Integer>> graph = new ArrayList<>();
         int n = isConnected.length;
-
+        boolean[] v = new boolean[n];
+        Queue<Integer> q = new LinkedList<>();
+        int c = 0;
         for (int i = 0; i < n; i++) {
-            graph.add(new ArrayList<>());
-        }
+            if (!v[i]) {
+                v[i] = true;
+                c++;
+                q.add(i);
+            }
 
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                if (isConnected[i][j] == 1 && i != j) {
-                    graph.get(i).add(j);
+            while (!q.isEmpty()) {
+                int node = q.poll();
+                for (int j = 0; j < n; j++) {
+
+                    if (isConnected[node][j] == 1 && !v[j]) {
+                        v[j] = true;
+                        q.add(j);
+
+                    }
                 }
             }
         }
-
-        int c = 0;
-        int vis[] = new int[n];
-        for (int i = 0; i < n; i++) {
-            if (vis[i] == 0) {
-                c++;
-                dfs(i, vis, graph);
-            }
-        }
-
         return c;
-    }
-
-    void dfs(int node, int[] visited, List<List<Integer>> graph) {
-        visited[node] = 1;
-        for (int nei : graph.get(node)) {
-            if (visited[nei] == 0) {
-                visited[nei]=1;
-                dfs(nei, visited, graph);
-            }
-        }
     }
 }
